@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow-x: hidden;
+    text-align: center;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff5, 0 0 30px #f0f; }
+    to { text-shadow: 0 0 20px #0ff, 0 0 30px #0f0, 0 0 40px #ff0; }
+  }
+
+  /* Typewriter */
+  #typewriter { font-size: 1.8em; margin-top: 15vh; white-space: nowrap; border-right: 3px solid #fff; width:0; overflow:hidden; display:inline-block; animation: typing 4s steps(40,end), blink .75s step-end infinite; }
+  @keyframes typing { from {width:0;} to{width:100%;} }
+  @keyframes blink { 0%,100%{border-color:transparent;} 50%{border-color:white;} }
+
+  #mainContent { display:none; animation: fadeIn 2s forwards; }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+
+  /* Gallery */
+  #gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:20px; }
+  #gallery img { width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.3); transition:transform 0.3s; cursor:pointer; }
+  #gallery img:hover { transform: scale(1.05) rotate(1deg); }
+
+  /* Modal */
+  #modal { display:none; position:fixed; z-index:1000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; }
+  #modal img { max-width:90%; max-height:80%; border-radius:15px; box-shadow:0 0 20px #fff; animation: pop 0.5s; }
+  @keyframes pop { from{transform:scale(0.5);opacity:0;} to{transform:scale(1);opacity:1;} }
+  #closeBtn { position:absolute; top:10px; right:20px; font-size:2.5em; cursor:pointer; color:white; }
+
+  /* Gift box */
+  .gift { margin:30px auto; width:120px; height:120px; background:#ff4081; position:relative; cursor:pointer; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.3);}
+  .gift::before, .gift::after { content:''; position:absolute; background:gold; }
+  .gift::before { top:0; left:50%; width:15px; height:100%; transform:translateX(-50%); }
+  .gift::after { top:50%; left:0; height:15px; width:100%; transform:translateY(-50%); }
+
+  .message { display:none; font-size:1.6em; margin-top:15px; animation:fadeIn 2s; }
+
+  /* Confetti */
+  .confetti { position:fixed; width:8px; height:8px; top:-10px; animation:fall 4s linear forwards; }
+  @keyframes fall { to{ transform:translateY(100vh) rotate(720deg); } }
+
+  /* Balloons */
+  .balloon { position:fixed; bottom:-100px; width:45px; height:60px; border-radius:50%; background:red; animation: floatUp linear infinite; }
+  @keyframes floatUp { 0% { transform:translateY(0) rotate(0); } 100% { transform:translateY(-110vh) rotate(360deg); } }
+
+  /* Music button */
+  #musicBtn { background:#fff; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; margin:15px; box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+</style>
+</head>
+<body>
+
+<div id="typewriter">✨ Happy Birthday to the best sister ever... ✨</div>
+
+<div id="mainContent">
+  <h1>🎂 Happy Birthday, Sister! 🎉</h1>
+
+  <div id="gallery">
+    <img src="1.jpg" alt="Photo 1">
+    <img src="2.jpg" alt="Photo 2">
+    <img src="3.jpg" alt="Photo 3">
+    <img src="4.jpg" alt="Photo 4">
+    <img src="5.jpg" alt="Photo 5">
+    <img src="6.jpg" alt="Photo 6">
+    <img src="7.jpg" alt="Photo 7">
+  </div>
+
+  <div id="modal">
+    <span id="closeBtn">&times;</span>
+    <img id="modalImg" src="">
+  </div>
+
+  <div class="gift" onclick="openGift()"></div>
+  <div class="message" id="msg">💖 You’re the best sister ever! 💖<br>Wishing you endless happiness 🎊</div>
+
+  <button id="musicBtn">▶️</button>
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+  // Typewriter intro
+  setTimeout(()=>{document.getElementById('typewriter').style.display='none'; document.getElementById('mainContent').style.display='block';},4000);
+
+  // Gallery modal
+  const gallery=document.querySelectorAll('#gallery img');
+  const modal=document.getElementById('modal');
+  const modalImg=document.getElementById('modalImg');
+  const closeBtn=document.getElementById('closeBtn');
+  gallery.forEach(img=>img.addEventListener('click',()=>{modal.style.display='flex';modalImg.src=img.src;}));
+  closeBtn.onclick=()=>{modal.style.display='none';};
+
+  // Gift box
+  function openGift(){
+    document.querySelector('.gift').style.display='none';
+    document.getElementById('msg').style.display='block';
+    launchConfetti();
+    launchBalloons();
+  }
+
+  // Confetti
+  function launchConfetti(){
+    for(let i=0;i<100;i++){
+      const c=document.createElement('div');
+      c.classList.add('confetti');
+      c.style.left=Math.random()*100+'vw';
+      c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+      c.style.animationDuration=(2+Math.random()*3)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4000);
+    }
+  }
+
+  // Balloons
+  function launchBalloons(){
+    for(let i=0;i<15;i++){
+      const b=document.createElement('div');
+      b.classList.add('balloon');
+      b.style.left=Math.random()*100+'vw';
+      b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+      b.style.animationDuration=(5+Math.random()*5)+'s';
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(),10000);
+    }
+  }
+
+  // Music
+  const musicBtn=document.getElementById("musicBtn");
+  const bgMusic=document.getElementById("bgMusic");
+  let playing=false;
+  musicBtn.addEventListener("click",()=>{
+    if(playing){bgMusic.pause();musicBtn.textContent="▶️";} 
+    else{bgMusic.play();musicBtn.textContent="⏸️";} 
+    playing=!playing;
+  });
+
+  // Continuous celebration
+  setInterval(launchConfetti,3000);
+  setInterval(launchBalloons,5000);
+</script>
+</body>
+</html>
+
+
